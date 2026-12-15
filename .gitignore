@@ -1,0 +1,8 @@
+.env
+.env.*
+.gift-data/
+node_modules/
+*.sqlite*
+*.log
+Thumbs.db
+.DS_Store

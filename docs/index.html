@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a25">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://game1-sc1g.onrender.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Quản trị mã quà tặng · Hill Rush</title>
+  <link rel="icon" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="https://game1-sc1g.onrender.com/" aria-label="Hill Rush">HILL<span>RUSH</span></a>
+      <span class="role">Quản trị</span>
+      <a class="play-link" href="https://game1-sc1g.onrender.com/" target="_blank" rel="noopener">Mở game ↗</a>
+      <button id="logoutBtn" class="quiet" type="button" hidden>Đăng xuất</button>
+    </div>
+  </header>
+  <main>
+    <section id="loginCard" class="login" hidden>
+      <div class="garage-art" id="garageArt" aria-hidden="true"></div>
+      <form id="loginForm" method="post" class="panel">
+        <div class="eyebrow">Hill Rush · Quản trị</div>
+        <h1>Mã quà tặng</h1>
+        <p>Đăng nhập để tạo mã và theo dõi lượt nhận quà của người chơi.</p>
+        <label for="password">Mật khẩu quản trị</label>
+        <input id="password" type="password" autocomplete="current-password" maxlength="512" required>
+        <p id="loginError" class="error" role="alert"></p>
+        <button id="loginBtn" class="primary" type="submit">Đăng nhập</button>
+        <small id="serverStatus" role="status" hidden></small>
+        <small id="localHint" hidden>Nếu chưa đặt mật khẩu, mở tệp <code>.gift-data/admin-password.txt</code> trong thư mục game.</small>
+      </form>
+    </section>
+    <section id="adminApp" hidden>
+      <div class="page-head">
+        <h1>Mã quà tặng</h1>
+        <nav aria-label="Quản lý mã">
+          <button id="newTab" type="button" aria-pressed="true">Tạo mã</button>
+          <button id="historyTab" type="button" aria-pressed="false">Mã đã tạo</button>
+        </nav>
+      </div>
+      <p id="adminNotice" class="error" role="alert"></p>
+      <p id="storageWarning" class="warning" hidden>Máy chủ đang lưu mã trên đĩa tạm. Mã và lịch sử có thể mất khi dịch vụ ngủ hoặc khởi động lại. Hãy cấu hình lưu trữ lâu dài trước khi phát mã.</p>
+      <form id="creator" class="columns">
+        <div class="picker">
+          <section class="panel amounts">
+            <h2>Tài nguyên</h2>
+            <div id="walletInputs" class="amount-grid"></div>
+            <details id="season"><summary>Quà sự kiện</summary><div id="eventInputs" class="amount-grid"></div></details>
+          </section>
+          <section class="panel inventory">
+            <div class="row item-tools"><h2>Vật phẩm</h2><button id="chooseGroup" class="link-btn" type="button">Chọn cả nhóm</button><input id="search" aria-label="Tìm vật phẩm" type="search" placeholder="Tìm theo tên…" autocomplete="off"></div>
+            <div id="groups" aria-label="Nhóm vật phẩm"></div>
+            <div id="carOptions" hidden>
+              <label>Xe áp dụng<select id="targetCar"></select></label>
+              <button id="includeCar" type="button" class="quiet">Tặng kèm xe</button>
+            </div>
+            <p id="carHelp" class="help" hidden></p>
+            <div id="items"></div>
+          </section>
+        </div>
+        <aside class="panel summary">
+          <div class="row"><h2><svg aria-hidden="true"><use href="./icons/menu.svg#gift"/></svg> Gói quà <span id="count">0</span></h2>
+            <button type="button" class="link-btn" id="resetBtn">Bỏ chọn</button>
+          </div>
+          <p id="emptySelection" class="help">Nhập số lượng hoặc chọn vật phẩm để thêm vào mã.</p>
+          <ul id="selection" aria-label="Quà đã chọn"></ul>
+          <label for="maxUses">Tổng lượt nhận</label>
+          <input id="maxUses" type="number" inputmode="numeric" min="1" value="1" required>
+          <small>Mỗi trình duyệt nhận một lần.</small>
+          <label for="expiresAt">Hạn dùng <span>· Không bắt buộc</span></label>
+          <input id="expiresAt" type="datetime-local">
+          <small>Để trống nếu mã không hết hạn.</small>
+          <p id="createError" class="error" role="alert"></p>
+          <button id="createBtn" type="submit" class="primary">Tạo mã quà tặng</button>
+        </aside>
+      </form>
+      <section id="history" class="panel" hidden>
+        <div class="row"><h2>Danh sách mã</h2><button type="button" class="quiet" id="refreshBtn">Làm mới</button></div>
+        <div id="codeList"></div>
+        <button class="quiet" type="button" id="moreBtn" hidden>Xem thêm</button>
+      </section>
+    </section>
+    <p id="loading" role="status">Đang mở trang quản trị…</p>
+  </main>
+  <dialog id="success" class="panel" aria-labelledby="successTitle">
+    <svg class="big-gift" aria-hidden="true"><use href="./icons/menu.svg#gift"/></svg>
+    <h2 id="successTitle">Đã tạo mã quà tặng</h2>
+    <output id="createdCode"></output>
+    <p id="codeInfo"></p>
+    <p id="codeSummary"></p>
+    <button id="copyBtn" class="primary" type="button">Sao chép mã</button>
+    <button id="doneBtn" class="link-btn" type="button">Xong</button>
+  </dialog>
+  <dialog id="confirmRevoke" class="panel" aria-labelledby="revokeTitle">
+    <h2 id="revokeTitle">Thu hồi mã này?</h2>
+    <p id="revokeDetail"></p>
+    <p>Người đã nhận vẫn giữ quà. Mã sẽ ngừng nhận lượt mới và không thể mở lại.</p>
+    <form method="dialog" class="row">
+      <button class="quiet" value="cancel">Hủy</button>
+      <button id="confirmBtn" class="danger" value="revoke">Thu hồi mã</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
