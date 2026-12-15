@@ -6,6 +6,7 @@ import { characterSVG } from './driver-art.js';
 const $ = id => document.getElementById(id);
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const apiOrigin = local ? location.origin : 'https://game1-sc1g.onrender.com';
+if (window.top !== window.self) throw new Error('Hãy mở trang quản trị trong tab riêng.');
 if (local) for (const link of document.querySelectorAll('.brand, .play-link')) link.href = '/';
 // Pages projects share one browser origin. Keep this tab's session in memory only.
 let sessionToken = '';
@@ -372,5 +373,17 @@ async function loadHistory(more = false) {
 }
 $('refreshBtn').onclick = () => loadHistory();
 $('moreBtn').onclick = () => loadHistory(true);
-if (local) api('session').then(data => data.signedIn ? dashboard(data) : signInScreen()).catch(error => signInScreen(error.message));
-else signInScreen();
+// Warm up Render without delaying the login form or sending credentials.
+async function start() {
+  if (!local) signInScreen();
+  try {
+    const data = await api('session');
+    if (local) data.signedIn ? dashboard(data) : signInScreen();
+  } catch (error) {
+    if (local) signInScreen(error.message);
+    else if (!$('loginCard').hidden && !$('loginBtn').disabled && !$('loginError').textContent) {
+      $('loginError').textContent = error.message;
+    }
+  }
+}
+start();
