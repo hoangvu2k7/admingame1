@@ -2,6 +2,8 @@
 
 Mở [trang quản trị](https://hoangvu2k7.github.io/admingame1/) để tạo mã, xem số lượt nhận và thu hồi mã. Người chơi nhập mã trong gara của [game trên Render](https://game1-sc1g.onrender.com/) hoặc [bản GitHub Pages](https://hoangvu2k7.github.io/game1/).
 
+Để tặng **Formula Rossa**, vào **Tạo mã → Xe**, tìm `Formula Rossa` hoặc `400` rồi chọn xe đỏ trắng. Kiểm tra **Xe Formula Rossa** trong gói quà trước khi bấm **Tạo mã quà tặng**. Người nhận mở xe trực tiếp, không mất xu vàng hay ngọc.
+
 ## Cấu hình
 
 - GitHub Pages phát hành thư mục `/docs` của nhánh `main`. Repo này chỉ chứa giao diện và tài nguyên công khai.

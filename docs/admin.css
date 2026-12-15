@@ -82,6 +82,7 @@ summary { margin-top:18px; font-size:14px; color:#c5deee; font-weight:600 }
 .pick small { margin:0; font-size:12px }
 .pick.vehicle { justify-content:space-between; background:radial-gradient(ellipse at 50% 49%,#2d485d,#132332 80%); padding:3px 5px 12px }
 .pick.vehicle>*:first-child { width:100%; max-width:165px; height:80px; object-fit:contain }
+.pick.vehicle .stock-speed { position:absolute; top:6px; left:8px; color:#b8ed87; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums }
 .pick.character svg { width:75px; height:75px }
 .pick.color i { width:26px; height:26px; border-radius:50%; border:2px solid #ffffff3a }
 .pick:hover { border-color:#7d9fb9 }

@@ -187,6 +187,7 @@ function toggle(reward) {
   updateSelection();
 }
 function renderItems() {
+  $('search').placeholder = group.kind === 'vehicle' ? 'Tìm tên, số xe hoặc km/h…' : 'Tìm theo tên…';
   const vehicle = $('targetCar').value;
   for (const b of $('groups').children) b.setAttribute('aria-pressed', b.dataset.kind === group.kind);
   $('carOptions').hidden = $('carHelp').hidden = !group.perCar;
@@ -233,7 +234,12 @@ function renderItems() {
     }
     el.dataset.key = key;
     const speed = item.stock ? item.stock.topKmh + ' km/h' : '';
-    if (speed) el.title = item.name + ' · ' + speed;
+    if (speed) {
+      const marker = document.createElement('small');
+      marker.className = 'stock-speed';
+      marker.textContent = speed;
+      el.append(marker);
+    }
     el.dataset.name = searchable([item.name, item.slot, item.spec, item.number, speed].join(' '));
     $('items').append(el);
   }
