@@ -232,7 +232,9 @@ function renderItems() {
       el.append(name);
     }
     el.dataset.key = key;
-    el.dataset.name = searchable([item.name, item.slot, item.spec].join(' '));
+    const speed = item.stock ? item.stock.topKmh + ' km/h' : '';
+    if (speed) el.title = item.name + ' · ' + speed;
+    el.dataset.name = searchable([item.name, item.slot, item.spec, item.number, speed].join(' '));
     $('items').append(el);
   }
   filter();

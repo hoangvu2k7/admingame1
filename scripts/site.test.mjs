@@ -12,6 +12,16 @@ test('Pages contains only public admin files and the approved game assets', () =
   assert.deepEqual(new Set(paths), new Set(['icons', ...files]));
 });
 
+test('the admin can offer Formula Rossa and target its parts in the same code', async () => {
+  const { giftGroups, validRewards, describeReward } = await import('../docs/gifts.js');
+  const car = giftGroups.find(group => group.kind === 'vehicle').items.find(item => item.id === 'scuderia');
+  assert.equal(car.name, 'Formula Rossa');
+  assert.deepEqual([car.stock.topKmh, car.price, car.gemPrice], [400, 10_000_000, 20_000]);
+  const reward = { kind: 'vehicle', id: car.id };
+  assert.equal(describeReward(reward), 'Xe Formula Rossa');
+  assert.ok(validRewards([reward, { kind: 'part', id: 'tires:road', vehicle: car.id }]));
+});
+
 test('every import, icon and stylesheet loads under the project path', () => {
   const reached = new Set(['index.html']);
   for (const name of reached) {
