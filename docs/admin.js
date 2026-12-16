@@ -233,7 +233,8 @@ function renderItems() {
       el.append(name);
     }
     el.dataset.key = key;
-    const speed = item.stock ? item.stock.topKmh + ' km/h' : '';
+    const performance = item.stock || item.performance;
+    const speed = performance ? performance.topKmh + ' km/h' : '';
     if (speed) {
       const marker = document.createElement('small');
       marker.className = 'stock-speed';

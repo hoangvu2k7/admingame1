@@ -4,6 +4,8 @@ Mở [trang quản trị](https://hoangvu2k7.github.io/admingame1/) để tạo 
 
 Để tặng **Formula Rossa**, vào **Tạo mã → Xe**, tìm `Formula Rossa` hoặc `400` rồi chọn xe đỏ trắng. Kiểm tra **Xe Formula Rossa** trong gói quà trước khi bấm **Tạo mã quà tặng**. Người nhận mở xe trực tiếp, không mất xu vàng hay ngọc.
 
+Để tặng **Expedition 350**, vào **Tạo mã → Xe**, tìm `Expedition` hoặc `350` rồi chọn SUV xanh ô liu. Xe nhận kèm sơn ô liu và mâm beadlock nguyên bản, hỗ trợ chơi địa hình và phòng **Xe gara**.
+
 ## Cấu hình
 
 - GitHub Pages phát hành thư mục `/docs` của nhánh `main`. Repo này chỉ chứa giao diện và tài nguyên công khai.
