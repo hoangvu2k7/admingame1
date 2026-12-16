@@ -25,10 +25,10 @@ test('the admin can offer Formula Rossa and target its parts in the same code', 
 test('the admin can gift Expedition with its off-road appearance and upgrades', async () => {
   const { giftGroups, validRewards, describeReward } = await import('../docs/gifts.js');
   const car = giftGroups.find(group => group.kind === 'vehicle').items.find(item => item.id === 'expedition');
-  assert.equal(car.name, 'Expedition 350');
-  assert.deepEqual([car.performance.zeroTo200, car.performance.topKmh, car.price, car.gemPrice], [2.5, 350, 10_000_000, 20_000]);
+  assert.equal(car.name, 'Expedition 1000');
+  assert.deepEqual([car.performance.standing500m, car.performance.topKmh, car.performance.nitroTopKmh, car.price, car.gemPrice], [3, 1000, 1200, 10_000_000, 20_000]);
   const reward = { kind: 'vehicle', id: car.id };
-  assert.equal(describeReward(reward), 'Xe Expedition 350');
+  assert.equal(describeReward(reward), 'Xe Expedition 1000');
   assert.ok(validRewards([reward, { kind: 'upgrade', id: 'engine', vehicle: car.id, level: 8 },
     { kind: 'color', id: 'red', vehicle: car.id }, { kind: 'rims', id: 'sport', vehicle: car.id }]));
 });
